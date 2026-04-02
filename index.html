@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>前后端分离测试</title>
+</head>
+<body>
+    <h1>前端页面</h1>
+    <p id="result"></p>
+    <button onclick="getData()">点击获取后端数据</button>
+
+    <script>
+        // 前端调用后端接口
+        async function getData() {
+            try {
+                // 调用后端 API
+                const res = await fetch("http://127.0.0.1:8000/api/hello");
+                const data = await res.json();
+                
+                // 把后端数据渲染到页面
+                document.getElementById("result").innerText = data.message;
+            } catch (err) {
+                console.error("请求失败", err);
+            }
+        }
+    </script>
+</body>
+</html>
